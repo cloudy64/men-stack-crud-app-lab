@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Cloth</title>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">C L O T H E S</a>
+  </header>
+
+  <main>
+    <h1>Add New Cloth</h1>
+    
+    <form action="/clothes" method="POST">
+      <div>
+        <label for="name">Name:</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          required
+        >
+      </div>
+
+      <div>
+        <label for="Size">Size:</label>
+        <input 
+          type="text" 
+          id="Size" 
+          name="Size" 
+          required
+        >
+      </div>
+
+      <div>
+        <label for="inStock">
+          <input 
+            type="checkbox" 
+            id="inStock" 
+            name="inStock"
+          >
+          In Stock
+        </label>
+      </div>
+
+      <div>
+        <button type="submit">Add Cloth</button>
+        <a href="/clothes">Cancel</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= cloth.name %></title>
+
+</head>
+<body>
+
+  <header>
+    <h1><%= cloth.name %></h1>
+  </header>
+
+  <main>
+    <% if (cloth.inStock) { %>
+      <h3 class="instock"> In Stock</h3>
+    <% } else { %>
+      <h3 class="outofstock"> Out of Stock</h3>
+    <% } %>
+
+    <p><strong>Size:</strong> <%= cloth.Size %></p>
+
+    <div class="actions">
+      <a href="/clothes/<%= cloth._id %>/edit" class="btn">Edit</a>
+
+      <form action="/clothes/<%= cloth._id %>?_method=DELETE" method="POST">
+        <button type="submit" class="btn delete">Delete</button>
+      </form>
+
+      <a href="/clothes" class="btn back"> Back to all clothes</a>
+    </div>
+  </main>
+
+</body>
+</html>

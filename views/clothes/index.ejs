@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Clothes</title>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">C L O T H E S</a>
+    <nav>
+      <a href="/clothes/new">Add New Cloth</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>All Clothes</h1>
+    
+    <% if (clothes.length === 0) { %>
+      <p>No clothes found. <a href="/clothes/new">Add your first cloth!</a></p>
+    <% } else { %>
+      <ul>
+        <% clothes.forEach(cloth => { %>
+          <li>
+            <h3><%= cloth.name %></h3>
+            <p>Size: <%= cloth.Size %></p>
+            <p>In Stock: <%= cloth.inStock ? 'Yes' : 'No' %></p>
+            
+            <div class="actions">
+              <a href="/clothes/<%= cloth._id %>">View Details</a>
+              <a href="/clothes/<%= cloth._id %>/edit">Edit</a>
+              
+              <form action="/clothes/<%= cloth._id %>?_method=DELETE" method="POST">
+                <button type="submit" onclick="return ">Delete</button>
+              </form>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>
